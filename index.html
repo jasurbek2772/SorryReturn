@@ -1,860 +1,138 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:title" content="Давай всё заново">
-    <meta property="og:description" content="Мне хочется кое-что сказать">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="https://sorry-return.vercel.app/11.png" />
-<meta property="og:image:type" content="image/png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="1200" />
-    <title>Давай всё заново</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap"
-        rel="stylesheet"
-    >
-    <style>
-        :root {
-            --blue: #91b9d2;
-            --blue-dark: #628eaa;
-            --blue-light: #dcebf3;
-            --pink: #d9aeb9;
-            --pink-light: #f1dfe4;
-            --bg: #edf5f8;
-            --bg-soft: #f7f5f7;
-            --text: #34434b;
-            --text-soft: #65747b;
-            --white: rgba(255,255,255,.68);
-        }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            background:
-                linear-gradient(
-                    135deg,
-                    var(--bg) 0%,
-                    var(--bg-soft) 48%,
-                    #f5e8ec 100%
-                );
-            color: var(--text);
-            font-family: "Montserrat", sans-serif;
-            overflow-x: hidden;
-        }
-        /* =========================
-           INTRO
-        ========================= */
-        .intro {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background:
-                radial-gradient(
-                    circle at 30% 35%,
-                    #dceef7 0%,
-                    #edf5f8 42%,
-                    #f2e3e8 100%
-                );
-            transition:
-                opacity 1.3s ease,
-                visibility 1.3s ease;
-        }
-        .intro.hidden {
-            opacity: 0;
-            visibility: hidden;
-        }
-        .intro-content {
-            text-align: center;
-            overflow: hidden;
-            padding: 30px;
-        }
-        .intro-small {
-            font-size: 10px;
-            letter-spacing: 6px;
-            text-transform: uppercase;
-            color: var(--blue-dark);
-            opacity: 0;
-            animation:
-                fadeSmall 1.4s ease forwards;
-        }
-        .intro-title {
-            margin-top: 18px;
-            font-family: "Cormorant Garamond", serif;
-            font-size: clamp(48px, 9vw, 100px);
-            font-weight: 500;
-            color: var(--text);
-            white-space: nowrap;
-            opacity: 0;
-            transform: translateX(-100%);
-            animation:
-                titleReveal 2s
-                cubic-bezier(.22,.61,.36,1)
-                .4s
-                forwards;
-        }
-        .intro-line {
-            width: 0;
-            height: 1px;
-            margin: 20px auto 0;
-            background:
-                linear-gradient(
-                    90deg,
-                    var(--blue),
-                    var(--pink)
-                );
-            animation:
-                lineReveal 1.2s ease 1.7s forwards;
-        }
-        @keyframes titleReveal {
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-        @keyframes fadeSmall {
-            to {
-                opacity: 1;
-            }
-        }
-        @keyframes lineReveal {
-            to {
-                width: 180px;
-            }
-        }
-        /* =========================
-           DECOR
-        ========================= */
-        .decor {
-            position: absolute;
-            width: 320px;
-            height: 320px;
-            border: 1px solid rgba(98,142,170,.12);
-            border-radius: 50%;
-        }
-        .decor.one {
-            top: -160px;
-            left: -130px;
-        }
-        .decor.two {
-            right: -160px;
-            bottom: -160px;
-            border-color: rgba(217,174,185,.15);
-        }
-        /* =========================
-           MAIN
-        ========================= */
-        main {
-            opacity: 0;
-            transform: translateY(30px);
-            animation:
-                mainAppear 1.5s ease 2.7s forwards;
-        }
-        @keyframes mainAppear {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        section {
-            width: min(900px, calc(100% - 40px));
-            margin: auto;
-        }
-        /* =========================
-           TEXT SECTION
-        ========================= */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 80px 0;
-        }
-        .hero-card {
-            width: 100%;
-            max-width: 760px;
-            padding: 75px 55px;
-            border: 1px solid rgba(98,142,170,.18);
-            background:
-                linear-gradient(
-                    145deg,
-                    rgba(255,255,255,.62),
-                    rgba(220,235,243,.48),
-                    rgba(241,223,228,.35)
-                );
-            box-shadow:
-                0 30px 80px rgba(75,105,120,.10);
-            position: relative;
-            backdrop-filter: blur(8px);
-        }
-        .hero-card::before,
-        .hero-card::after {
-            content: "";
-            position: absolute;
-            width: 35px;
-            height: 35px;
-            border-color: rgba(98,142,170,.45);
-            border-style: solid;
-        }
-        .hero-card::before {
-            top: 18px;
-            left: 18px;
-            border-width: 1px 0 0 1px;
-        }
-        .hero-card::after {
-            right: 18px;
-            bottom: 18px;
-            border-width: 0 1px 1px 0;
-            border-color: rgba(217,174,185,.55);
-        }
-        .eyebrow {
-            font-size: 10px;
-            letter-spacing: 5px;
-            text-transform: uppercase;
-            color: var(--blue-dark);
-            margin-bottom: 25px;
-        }
-        h1 {
-            font-family: "Cormorant Garamond", serif;
-            font-size: clamp(48px, 7vw, 78px);
-            line-height: .95;
-            font-weight: 500;
-            color: var(--text);
-        }
-        .hero-text {
-            max-width: 610px;
-            margin: 38px auto 0;
-            font-family: "Cormorant Garamond", serif;
-            font-size: clamp(24px, 3.5vw, 31px);
-            line-height: 1.55;
-            color: var(--text);
-        }
-        /* =========================
-           SCROLL
-        ========================= */
-        .scroll-hint {
-            display: flex;
-            justify-content: center;
-            padding: 10px 0 50px;
-            margin-top: -80px;
-            position: relative;
-            z-index: 5;
-        }
-        .scroll-arrow {
-            width: 28px;
-            height: 48px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-            cursor: pointer;
-            opacity: .65;
-        }
-        .scroll-arrow span {
-            display: block;
-            width: 11px;
-            height: 11px;
-            border-bottom: 1px solid var(--blue-dark);
-            border-right: 1px solid var(--blue-dark);
-            transform: rotate(45deg);
-            animation:
-                arrowBounce 1.8s infinite ease-in-out;
-        }
-        .scroll-arrow span:nth-child(2) {
-            animation-delay: .2s;
-            opacity: .55;
-        }
-        .scroll-arrow span:nth-child(3) {
-            animation-delay: .4s;
-            opacity: .35;
-        }
-        @keyframes arrowBounce {
-            0% {
-                opacity: 0;
-                transform: rotate(45deg) translate(-7px,-7px);
-            }
-            50% {
-                opacity: 1;
-            }
-            100% {
-                opacity: 0;
-                transform: rotate(45deg) translate(7px,7px);
-            }
-        }
-        /* =========================
-           DATE SECTION
-        ========================= */
-        .date-section {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 100px 0 150px;
-            text-align: center;
-        }
-        .date-box {
-            width: 100%;
-            max-width: 720px;
-            padding: 65px 45px;
-            background:
-                linear-gradient(
-                    145deg,
-                    rgba(220,235,243,.65),
-                    rgba(255,255,255,.65),
-                    rgba(241,223,228,.48)
-                );
-            border:
-                1px solid rgba(98,142,170,.16);
-            box-shadow:
-                0 30px 80px rgba(75,105,120,.10);
-        }
-        .section-label {
-            font-size: 10px;
-            letter-spacing: 5px;
-            text-transform: uppercase;
-            color: var(--blue-dark);
-            margin-bottom: 20px;
-        }
-        .section-title {
-            font-family: "Cormorant Garamond", serif;
-            font-size: clamp(45px, 6vw, 65px);
-            font-weight: 500;
-            color: var(--text);
-            margin-bottom: 25px;
-        }
-        .date-description {
-            max-width: 500px;
-            margin: auto;
-            font-size: 13px;
-            line-height: 1.9;
-            font-weight: 300;
-            color: var(--text-soft);
-        }
-        .date-form {
-            max-width: 470px;
-            margin: 40px auto 0;
-            text-align: left;
-        }
-        .date-label {
-            display: block;
-            text-align: center;
-            font-family: "Cormorant Garamond", serif;
-            font-size: 29px;
-            color: var(--text);
-            margin-bottom: 15px;
-        }
-        .date-hint {
-            text-align: center;
-            font-size: 11px;
-            line-height: 1.6;
-            color: var(--text-soft);
-            margin-bottom: 22px;
-        }
-        .date-input {
-            width: 100%;
-            padding: 17px 20px;
-            background: rgba(255,255,255,.65);
-            border:
-                1px solid rgba(98,142,170,.25);
-            color: var(--text);
-            font-family: "Montserrat", sans-serif;
-            font-size: 14px;
-            outline: none;
-            transition:
-                border-color .3s ease,
-                box-shadow .3s ease;
-        }
-        .date-input:focus {
-            border-color: var(--blue-dark);
-            box-shadow:
-                0 8px 25px
-                rgba(98,142,170,.10);
-        }
-        .date-input::-webkit-calendar-picker-indicator {
-            cursor: pointer;
-            opacity: .55;
-        }
-        .date-status {
-            min-height: 25px;
-            margin-top: 15px;
-            text-align: center;
-            font-family: "Cormorant Garamond", serif;
-            font-size: 21px;
-            color: var(--blue-dark);
-            opacity: 0;
-            transition: opacity .3s ease;
-        }
-        .date-status.visible {
-            opacity: 1;
-        }
-        .submit-button {
-            margin-top: 30px;
-            width: 100%;
-            padding: 17px 30px;
-            border: none;
-            background:
-                linear-gradient(
-                    100deg,
-                    var(--blue-dark),
-                    var(--pink)
-                );
-            color: white;
-            font-family: "Montserrat", sans-serif;
-            font-size: 11px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition:
-                transform .3s ease,
-                opacity .3s ease;
-        }
-        .submit-button:hover {
-            transform: translateY(-3px);
-            opacity: .9;
-        }
-        /* =========================
-           FOOTER
-        ========================= */
-        footer {
-            padding: 30px;
-            text-align: center;
-            font-family: "Cormorant Garamond", serif;
-            font-size: 17px;
-            color: var(--text-soft);
-        }
-        /* =========================
-           MOBILE
-        ========================= */
-        @media (max-width: 650px) {
-            section {
-                width: min(100% - 25px, 900px);
-            }
-            .intro-title {
-                font-size: 55px;
-                white-space: normal;
-            }
-            .hero-card {
-                padding: 60px 25px;
-            }
-            .hero-text {
-                font-size: 23px;
-            }
-            .date-section {
-                padding: 70px 0 100px;
-            }
-            .date-box {
-                padding: 50px 23px;
-            }
-            .scroll-hint {
-                margin-top: -40px;
-                padding-bottom: 30px;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Для тебя</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;--bg1:#fff6ef;--bg2:#f9dfe0;--card:rgba(255,255,255,.62);--text:#4a2230;--muted:#97616f;--accent:#d9446a;--line:rgba(217,68,106,.22);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 12% 8%,#fbc9d2 0,transparent 42%),radial-gradient(circle at 92% 90%,#f4a0b2 0,transparent 40%),linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+main{width:100%;max-width:560px}
+.card{background:var(--card);backdrop-filter:blur(10px);box-shadow:0 20px 50px rgba(217,68,106,.18);border:1px solid var(--line);border-radius:24px;padding:36px 24px;text-align:center;animation:rise .8s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(34px,9vw,48px);margin:0 0 12px;color:var(--accent);line-height:1.1}
+p{line-height:1.6;margin:0 0 14px}
+.muted{color:var(--muted);font-size:15px}
+.emoji{font-size:44px;margin-bottom:8px}
+.timer{display:flex;gap:10px;justify-content:center;margin:26px 0 18px}
+.unit{flex:1;max-width:90px;border:1px solid var(--line);border-radius:16px;padding:14px 4px}
+.unit b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:36px;font-weight:500}
+.unit span{font-size:12px;color:var(--muted)}
+.hint{border-left:3px solid var(--accent);text-align:left;padding:4px 14px;margin:20px 0;font-size:15px;color:var(--muted)}
+.hint i{display:block;margin-top:6px}
+input{width:100%;max-width:220px;text-align:center;font-size:30px;letter-spacing:.5em;padding:12px 0 12px .5em;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--text);outline:none}
+input:focus{border-color:var(--accent)}
+button{margin-top:16px;padding:13px 32px;font-size:16px;border:0;border-radius:999px;background:linear-gradient(135deg,#f2708c,#d63d62);box-shadow:0 8px 20px rgba(217,68,106,.35);color:#fff;cursor:pointer;font-family:inherit}
+.err{color:var(--accent);min-height:22px;margin-top:12px;font-size:14px}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.letter{text-align:left}
+.letter h1{text-align:center}
+.letter p{font-size:17px;line-height:1.75;opacity:0;animation:rise .9s ease forwards}
+.sign{text-align:right;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:26px;color:var(--accent)}
+.heart{position:fixed;bottom:-30px;pointer-events:none;animation:float linear forwards}
+@keyframes float{to{transform:translateY(-110vh) rotate(20deg);opacity:0}}
+.hidden{display:none}
+</style>
 </head>
 <body>
-<!-- =========================
-     INTRO
-========================= -->
-<div class="intro" id="intro">
-    <div class="decor one"></div>
-    <div class="decor two"></div>
-    <div class="intro-content">
-        <div class="intro-small">
-            без лишних слов
-        </div>
-        <div class="intro-title">
-            Прости, давай всё заново
-        </div>
-        <div class="intro-line"></div>
-    </div>
-</div>
-<!-- =========================
-     MAIN
-========================= -->
 <main>
-    <!-- =========================
-         TEXT
-    ========================= -->
-    <section class="hero" id="text">
-        <div class="hero-card">
-            <div class="eyebrow">
-                Я хочу сказать тебе кое-что
-            </div>
-            <h1>
-                Давай попробуем<br>
-                ещё раз
-            </h1>
-            <p class="hero-text">
-                Я понимаю, что многое получилось не так,
-                как хотелось бы. И мне правда жаль.
-                <br><br>
-             
-            </p>
-        </div>
-    </section>
-    <!-- =========================
-         SCROLL
-    ========================= -->
-    <div class="scroll-hint" id="scrollHint">
-        <div class="scroll-arrow">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-    </div>
-    <!-- =========================
-         DATE
-    ========================= -->
-    <section class="date-section" id="date">
-        <div class="date-box">
-            <div class="section-label">
-                Следующий шаг
-            </div>
-            <h2 class="section-title">
-                Когда ты свободна?
-            </h2>
-            <p class="date-description">
-                Выбери любой удобный день.
-                Если пока не знаешь — можешь оставить поле пустым.
-            </p>
-            <div class="date-form">
-                <label
-                    for="availableDate"
-                    class="date-label"
-                >
-                    Выбери дату
-                </label>
-                <div class="date-hint">
-                    Можно выбрать любой день начиная с сегодняшнего
-                </div>
-                <input
-                    type="date"
-                    id="availableDate"
-                    class="date-input"
-                >
-                <div
-                    class="date-status"
-                    id="dateStatus"
-                ></div>
-                <button
-                    class="submit-button"
-                    id="submitButton"
-                >
-                    Хорошо, договорились
-                </button>
-            </div>
-        </div>
-    </section>
+  <section id="wait" class="card">
+    <div class="emoji">🌷</div>
+    <h1>Совсем скоро…</h1>
+    <p class="muted">Здесь тебя ждёт кое-что особенное. Страница откроется 8 декабря ровно в 00:00 по красноярскому времени.</p>
+    <div class="timer" id="timer"></div>
+  </section>
+
+  <section id="gate" class="card hidden">
+    <div class="emoji">🌹</div>
+    <h1>С днём рождения!</h1>
+    <p class="muted">Чтобы убедиться, что это ты, введи код из 4 цифр.</p>
+    <div class="hint">Подсказка: сколько книг было в подвале у дяди Амин?<i>Амин амакининг ертуласида нечта китоб бор эди</i></div>
+    <input id="pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="Код">
+    <div><button id="go">Открыть</button></div>
+    <div class="err" id="err"></div>
+  </section>
+
+  <section id="letter" class="card letter hidden">
+    <h1 id="title"></h1>
+    <div id="text"></div>
+    <p class="sign" id="sign"></p>
+  </section>
 </main>
-<footer>
-    Давай просто начнём сначала.
-</footer>
-<!-- =========================
-     JAVASCRIPT
-========================= -->
+
 <script>
-    /* =========================
-       VK NOTIFICATIONS
-    ========================= */
-    async function notifyVK(text) {
-        try {
-            const response = await fetch("/api/send", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Accept": "application/json"
-                },
-                body: JSON.stringify({
-                    text: String(text)
-                })
-            });
-            const data = await response.json().catch(() => null);
-            if (!response.ok) {
-                console.error(
-                    "VK server error:",
-                    response.status,
-                    data
-                );
-                return false;
-            }
-            if (!data || !data.success) {
-                console.error("VK API error:", data);
-                return false;
-            }
-            console.log("VK notification sent:", data.result);
-            return true;
-        } catch (error) {
-            console.error("VK notification error:", error);
-            return false;
-        }
-    }
-    /* =========================
-       SESSION
-    ========================= */
-    let sessionId =
-        sessionStorage.getItem("date_session");
-    if (!sessionId) {
-        sessionId =
-            Math.random()
-                .toString(36)
-                .substring(2, 10);
-        sessionStorage.setItem(
-            "date_session",
-            sessionId
-        );
-    }
-    /* =========================
-       SITE OPEN
-    ========================= */
-    notifyVK(
-        `Открыла сайт\n\n` +
-        `Сессия: ${sessionId}\n` +
-        `Время: ${new Date().toLocaleString("ru-RU")}`
-    );
-    /* =========================
-       INTRO
-    ========================= */
-    setTimeout(() => {
-        document
-            .getElementById("intro")
-            ?.classList.add("hidden");
-    }, 3500);
-    /* =========================
-       CLICK TRACKING
-    ========================= */
-    document.addEventListener(
-        "click",
-        function(event) {
-            const target =
-                event.target.closest(
-                    "button"
-                );
-            if (!target) {
-                return;
-            }
-            const text =
-                target.innerText.trim();
-            if (!text) {
-                return;
-            }
-            notifyVK(
-                `Действие на сайте\n\n` +
-                `Нажала: «${text}»\n` +
-                `Сессия: ${sessionId}\n` +
-                `Время: ${new Date().toLocaleString("ru-RU")}`
-            );
-        }
-    );
-    /* =========================
-       DATE
-    ========================= */
-    const availableDate =
-        document.getElementById("availableDate");
-    const dateStatus =
-        document.getElementById("dateStatus");
-    function formatDate(date) {
-        return date.toLocaleDateString(
-            "ru-RU",
-            {
-                day: "numeric",
-                month: "long",
-                year: "numeric"
-            }
-        );
-    }
-    function toInputDate(date) {
-        const year =
-            date.getFullYear();
-        const month =
-            String(
-                date.getMonth() + 1
-            ).padStart(2, "0");
-        const day =
-            String(
-                date.getDate()
-            ).padStart(2, "0");
-        return `${year}-${month}-${day}`;
-    }
-    /* =========================
-       DATE RANGE
-       (лимита в 10 дней больше нет —
-       доступны любые даты начиная с сегодняшней)
-    ========================= */
-    const todayDate = new Date();
-    todayDate.setHours(
-        0, 0, 0, 0
-    );
-    availableDate.min =
-        toInputDate(todayDate);
-    /* =========================
-       DATE CHANGE
-    ========================= */
-    availableDate.addEventListener(
-        "change",
-        function() {
-            const value =
-                this.value;
-            if (!value) {
-                dateStatus.textContent = "";
-                dateStatus.classList.remove(
-                    "visible"
-                );
-                return;
-            }
-            const selectedDate =
-                new Date(
-                    value + "T00:00:00"
-                );
-            if (selectedDate < todayDate) {
-                this.value = "";
-                dateStatus.textContent =
-                    "Можно выбрать только сегодняшний день или позже";
-                dateStatus.classList.add(
-                    "visible"
-                );
-                notifyVK(
-                    `Попыталась выбрать дату в прошлом\n\n` +
-                    `Сессия: ${sessionId}`
-                );
-                return;
-            }
-            const formattedDate =
-                formatDate(selectedDate);
-            dateStatus.textContent =
-                `Выбрана дата: ${formattedDate}`;
-            dateStatus.classList.add(
-                "visible"
-            );
-            notifyVK(
-                `Она выбрала дату\n\n` +
-                `Дата: ${formattedDate}\n` +
-                `Сессия: ${sessionId}\n` +
-                `Время: ${new Date().toLocaleString("ru-RU")}`
-            );
-        }
-    );
-    /* =========================
-       SUBMIT
-    ========================= */
-    document
-        .getElementById("submitButton")
-        .addEventListener(
-            "click",
-            function() {
-                const selectedDate =
-                    availableDate.value;
-                let dateMessage;
-                if (selectedDate) {
-                    const date =
-                        new Date(
-                            selectedDate +
-                            "T00:00:00"
-                        );
-                    dateMessage =
-                        formatDate(date);
-                } else {
-                    dateMessage =
-                        "Дату не указала";
-                }
-                notifyVK(
-                    `Похоже, она согласилась\n\n` +
-                    `Доступность: ${dateMessage}\n\n` +
-                    `Сессия: ${sessionId}\n` +
-                    `Время: ${new Date().toLocaleString("ru-RU")}`
-                );
-                if (selectedDate) {
-                    alert(
-                        `Хорошо.\n\n` +
-                        `Я записал ${dateMessage}.`
-                    );
-                } else {
-                    alert(
-                        `Хорошо.\n\n` +
-                        `Тогда я сам предложу день.`
-                    );
-                }
-            }
-        );
-    /* =========================
-       SECTION TRACKING
-    ========================= */
-    const sections = {
-        text:
-            "Дошла до основного текста",
-        date:
-            "Дошла до выбора даты"
-    };
-    const observedSections =
-        new Set();
-    const observer =
-        new IntersectionObserver(
-            entries => {
-                entries.forEach(
-                    entry => {
-                        if (
-                            entry.isIntersecting &&
-                            !observedSections.has(
-                                entry.target.id
-                            )
-                        ) {
-                            observedSections.add(
-                                entry.target.id
-                            );
-                            const message =
-                                sections[
-                                    entry.target.id
-                                ];
-                            if (message) {
-                                notifyVK(
-                                    `${message}\n\n` +
-                                    `Сессия: ${sessionId}\n` +
-                                    `Время: ${new Date().toLocaleString("ru-RU")}`
-                                );
-                            }
-                        }
-                    }
-                );
-            },
-            {
-                threshold: 0.5
-            }
-        );
-    Object.keys(sections)
-        .forEach(id => {
-            const element =
-                document.getElementById(id);
-            if (element) {
-                observer.observe(element);
-            }
-        });
-    /* =========================
-       SCROLL BUTTON
-    ========================= */
-    document
-        .getElementById("scrollHint")
-        ?.addEventListener(
-            "click",
-            () => {
-                document
-                    .getElementById("date")
-                    ?.scrollIntoView({
-                        behavior: "smooth"
-                    });
-            }
-        );
+// ===== НАСТРОЙКИ =====
+var OPEN_AT = Date.parse('2026-11-08T00:00:00+07:00'); // Красноярск, UTC+7
+var PIN = '0000';                                       // ← подставь свой код
+var TITLE = 'Моя дорогая, с днём рождения!';
+var PARAGRAPHS = [
+  'Здесь будет твоё письмо. Первый абзац.',
+  'Второй абзац с искренними словами.',
+  'Третий абзац.'
+];
+var SIGNATURE = 'Твой …';
+// ======================
+
+var $ = function(id){return document.getElementById(id)};
+var preview = location.hash === '#test'; // для проверки: открой страницу с #test
+var unitsRu = [['дней',86400000],['часов',3600000],['минут',60000],['секунд',1000]];
+
+function pad(n){return n<10?'0'+n:''+n}
+function show(id){['wait','gate','letter'].forEach(function(s){$(s).classList.toggle('hidden',s!==id)})}
+
+function tick(){
+  var left = OPEN_AT - Date.now();
+  if(left <= 0 || preview){ clearInterval(iv); show('gate'); return }
+  var html = '';
+  unitsRu.forEach(function(u,i){
+    var v = Math.floor(left/u[1]); left -= v*u[1];
+    html += '<div class="unit"><b>'+(i===0?v:pad(v))+'</b><span>'+u[0]+'</span></div>';
+  });
+  $('timer').innerHTML = html;
+}
+var iv = setInterval(tick,1000); tick();
+
+function hearts(){
+  for(var i=0;i<24;i++){
+    var h = document.createElement('div');
+    h.className='heart'; h.textContent=['🌸','🌷','💗','🌹'][i%4];
+    h.style.left=Math.random()*100+'vw';
+    h.style.fontSize=(16+Math.random()*20)+'px';
+    h.style.animationDuration=(4+Math.random()*4)+'s';
+    h.style.animationDelay=(Math.random()*2)+'s';
+    document.body.appendChild(h);
+    setTimeout(function(el){el.remove()},10000,h);
+  }
+}
+
+function check(){
+  var v = $('pin').value;
+  if(v.length<4){return}
+  if(v===PIN){
+    $('title').textContent = TITLE;
+    $('text').innerHTML = PARAGRAPHS.map(function(t,i){
+      var p = document.createElement('p'); p.textContent = t;
+      p.style.animationDelay = (0.4+i*0.9)+'s'; return p.outerHTML;
+    }).join('');
+    $('sign').textContent = SIGNATURE;
+    $('sign').style.animationDelay = (0.4+PARAGRAPHS.length*0.9)+'s';
+    show('letter'); hearts(); window.scrollTo(0,0);
+  } else {
+    $('err').textContent = 'Не тот код. Попробуй ещё раз 🙂';
+    var g = $('gate'); g.classList.remove('shake'); void g.offsetWidth; g.classList.add('shake');
+    $('pin').value=''; 
+  }
+}
+$('go').onclick = check;
+$('pin').addEventListener('input',function(){this.value=this.value.replace(/\D/g,''); $('err').textContent=''; if(this.value.length===4)check()});
+$('pin').addEventListener('keydown',function(e){if(e.key==='Enter')check()});
 </script>
 </body>
 </html>
